@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="paused">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#21538a">
+  <title>Petrichor · Home Server</title>
+  <link rel="icon" href="./sun.svg">
+  <link rel="preload" href="./src/terrace.webp" as="image">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="terrace" aria-hidden="true"></div>
+  <header>
+    <time><span id="clock"></span> <small id="period"></small><span id="date"></span></time>
+    <div class="tools">
+      <button id="motion" aria-label="Animations" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path class="on" d="M8 5v14M16 5v14" stroke-width="3"/><path class="off" d="M7 4.5v15L19 12Z"/></svg>
+      </button>
+      <button id="sound" aria-label="Ocean sounds" title="Ocean sounds" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+      </button>
+      <button id="fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="brand">
+      <img src="./sun.svg" width="80" height="53" alt="">
+      <h1>Petrichor</h1>
+      <div class="subtitle">Home Server</div>
+    </div>
+    <nav aria-label="Applications"></nav>
+    <p role="alert" id="notice"></p>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
