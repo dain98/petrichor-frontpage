@@ -8,6 +8,12 @@ The camera follows the pointer slightly from a fixed spot on the terrace. The pl
 
 The scene pauses while the tab is hidden. Slow devices lower render resolution to keep the sky and water moving.
 
+## Beach sounds
+
+The speaker button plays a quiet stereo loop of waves and distant gulls. Sound starts off. The mix in `src/shore.mp3` is already attenuated and plays at its recorded level.
+
+Mixed from three [CC0](https://creativecommons.org/publicdomain/zero/1.0/) field recordings on Freesound. [Sandy-Ogilvie](https://freesound.org/people/Sandy-Ogilvie/sounds/818828/) recorded the lapping water, [y3w_tree](https://freesound.org/people/y3w_tree/sounds/392223/) recorded the breakers and [nikitralala](https://freesound.org/people/nikitralala/sounds/317676/) recorded the gulls.
+
 ## Docker
 
 Run these commands from the project root to serve Petrichor at <http://localhost:8080>.

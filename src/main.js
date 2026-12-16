@@ -7,7 +7,6 @@ import Books from './icons/Books.webp?inline'
 import Controller from './icons/Controller.webp?inline'
 import MediaCMS from './icons/MediaCMS.webp?inline'
 import Folder from './icons/Folder.webp?inline'
-import { surf } from './surf.js'
 
 const $ = selector => document.querySelector(selector)
 const clock = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' })
@@ -30,17 +29,25 @@ full.onclick = () => {
 document.onfullscreenchange = () => full.ariaPressed = String(!!document.fullscreenElement)
 
 const sound = $('#sound')
-let ocean
-let audioChange = Promise.resolve()
+const ocean = $('#ocean')
+const soundError = 'Ocean sounds could not play. Tap the speaker to retry.'
+function soundUnavailable() {
+  ocean.pause()
+  sound.ariaPressed = 'false'
+  $('#notice').textContent = soundError
+}
+ocean.onerror = soundUnavailable
+ocean.onplaying = () => {
+  if ($('#notice').textContent === soundError) $('#notice').textContent = ''
+}
+ocean.onplay = ocean.onpause = () => {
+  sound.ariaPressed = String(!ocean.paused)
+}
 sound.onclick = () => {
-  const enable = sound.ariaPressed !== 'true'
-  sound.ariaPressed = String(enable)
-  audioChange = audioChange.then(() => {
-    ocean ??= surf()
-    return enable ? ocean.resume() : ocean.suspend()
-  }).catch(() => {
-    sound.ariaPressed = String(ocean?.state === 'running')
-    $('#notice').textContent = 'Ocean sounds are unavailable in this browser.'
+  if (!ocean.paused) return ocean.pause()
+  if (ocean.error) ocean.load()
+  ocean.play().catch(error => {
+    if (error.name !== 'AbortError') soundUnavailable()
   })
 }
 

@@ -1,5 +1,26 @@
 import { test, expect } from '@playwright/test'
 
+test('beach sounds load on demand, loop and pause with animations off', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const media = []
+  page.on('request', request => {
+    if (request.resourceType() === 'media') media.push(request.url())
+  })
+  await page.goto('/')
+  const sound = page.getByRole('button', { name: 'Ocean sounds' })
+  const ocean = page.locator('audio')
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  expect(media).toHaveLength(0)
+  await sound.click()
+  await expect.poll(() => ocean.evaluate(el => el.currentTime)).toBeGreaterThan(0)
+  await expect(sound).toHaveAttribute('aria-pressed', 'true')
+  await ocean.evaluate(el => { el.currentTime = el.duration - 0.2 })
+  await expect.poll(() => ocean.evaluate(el => el.currentTime)).toBeLessThan(2)
+  await sound.click()
+  await expect(ocean).toHaveJSProperty('paused', true)
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+})
+
 test('the shared config takes precedence over old browser edits and updates on refresh', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('petrichor.apps.v1', JSON.stringify([{ name: 'Old', url: 'https://old.example.org' }]))
@@ -7,7 +28,7 @@ test('the shared config takes precedence over old browser edits and updates on r
   let list = [{ name: 'Radio', url: 'https://radio.example.org' }]
   await page.route('**/apps.json', route => route.fulfill({ json: list }))
   await page.goto('/')
-  const links = page.getByRole('link')
+  const links = page.getByRole('navigation', { name: 'Applications' }).getByRole('link')
   await expect(links).toHaveAccessibleName('Radio')
   await expect(page.getByRole('button', { name: 'Manage apps' })).toHaveCount(0)
 
@@ -59,7 +80,7 @@ test('pausing animations survives reload and play brings the scene back', async 
   await expect(motion).toHaveAttribute('aria-pressed', 'false')
   await page.reload()
   await expect(motion).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByRole('link').first()).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Applications' }).getByRole('link').first()).toBeVisible()
   await expect(scene).toHaveCount(0)
   await motion.click()
   await expect(motion).toHaveAttribute('aria-pressed', 'true')
