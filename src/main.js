@@ -5,6 +5,7 @@ import Television from './icons/Television.webp?inline'
 import Tickets from './icons/Tickets.webp?inline'
 import Books from './icons/Books.webp?inline'
 import Controller from './icons/Controller.webp?inline'
+import MediaCMS from './icons/MediaCMS.webp?inline'
 import Folder from './icons/Folder.webp?inline'
 import { surf } from './surf.js'
 
@@ -43,7 +44,7 @@ sound.onclick = () => {
   })
 }
 
-const icons = { Television, Tickets, Books, Controller, Folder }
+const icons = { Television, Tickets, Books, Controller, MediaCMS, Folder }
 const nav = $('nav')
 
 function readApps(value) {

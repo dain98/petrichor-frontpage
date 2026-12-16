@@ -1,6 +1,7 @@
 [
   { "name": "Jellyfin", "description": "Movies & TV", "icon": "Television", "url": "https://jellyfin.petrichor.one" },
   { "name": "Seerr", "description": "Requests", "icon": "Tickets", "url": "https://js.petrichor.one" },
+  { "name": "MediaCMS", "description": "Videos", "icon": "MediaCMS", "url": "https://watch.petrichor.one" },
   { "name": "BookOrbit", "description": "Books", "icon": "Books", "url": "https://bo.petrichor.one" },
   { "name": "RomM", "description": "Games", "icon": "Controller", "url": "https://romm.petrichor.one" }
 ]

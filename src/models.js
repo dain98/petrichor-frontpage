@@ -134,6 +134,37 @@ function Controller(pad) {
   pad.rotation.set(.37, -.25, -.23)
 }
 
+function MediaCMS(media) {
+  // A film clapperboard: coral slate with a play mark, striped hinged stick on top.
+  box(media, 0xff5a4e, 0, -.3, 0, 2.3, 1.5, .3, .09)
+  box(media, 0x3a2a55, 0, -.3, .15, 2.02, 1.22, .03, .06)
+  const triangle = new T.Shape()
+  triangle.moveTo(-.34, -.3)
+  triangle.quadraticCurveTo(-.34, -.42, -.16, -.33)
+  triangle.lineTo(.38, -.02)
+  triangle.quadraticCurveTo(.54, .08, .38, .19)
+  triangle.lineTo(-.16, .5)
+  triangle.quadraticCurveTo(-.34, .59, -.34, .47)
+  triangle.closePath()
+  cutout(media, triangle, cream, -.02, -.3, .17, .02, .015)
+  box(media, cream, 0, .53, 0, 2.3, .16, .3, .05)
+  for (let i = 0; i < 4; i++) {
+    const stripe = box(media, ink, -.62 + i * .52, .53, 0, .22, .18, .32, .02)
+    stripe.rotation.z = -.6
+  }
+  const stick = new T.Group()
+  media.add(stick)
+  stick.position.set(-1.15, .62, 0)
+  stick.rotation.z = .24
+  box(stick, cream, 1.15, .16, 0, 2.3, .32, .3, .07)
+  for (let i = 0; i < 4; i++) {
+    const stripe = box(stick, ink, .5 + i * .52, .16, 0, .22, .34, .32, .02)
+    stripe.rotation.z = -.6
+  }
+  disc(media, 0xfbc184, -1.02, .57, .19, .1, .06)
+  media.rotation.set(.16, -.36, -.05)
+}
+
 function Folder(folder) {
   box(folder, 0xd58a23, -.59, .79, -.34, 1.1, .5, .18, .09)
   box(folder, 0xe89327, 0, 0, -.32, 2.4, 1.7, .25, .12)
@@ -142,4 +173,4 @@ function Folder(folder) {
   folder.rotation.set(.2, -.4, -.06)
 }
 
-export const models = { Television, Tickets, Books, Controller, Folder }
+export const models = { Television, Tickets, Books, Controller, MediaCMS, Folder }
