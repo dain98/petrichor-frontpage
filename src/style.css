@@ -137,3 +137,33 @@ strong { font-size: clamp(19px, 1.5vw, 24px); letter-spacing: -.025em; font-weig
 }
 .paused *, .paused *::before, .paused *::after { transition: none !important }
 .paused .model, .paused .tools button { transform: none !important }
+
+/* Social links, bottom right: same round glass buttons as the header tools. */
+.social {
+  position: fixed; z-index: 1; display: flex; gap: 10px;
+  right: calc(clamp(20px, 3vw, 48px) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(20px, 3vw, 48px) + env(safe-area-inset-bottom, 0px));
+}
+.social a {
+  width: 46px; height: 46px; padding: 0; border-radius: 100px;
+  display: grid; place-items: center; border: var(--edge); background: #132d4161;
+  backdrop-filter: blur(16px); transition: background .2s, transform .2s;
+}
+.social a::before, .social a::after { display: none }
+.social a:hover { background: #193850aa; transform: translateY(-2px) }
+.social a:focus-visible { outline: 2px solid #ffffffcc; outline-offset: 2px }
+.social svg { fill: currentColor; stroke: none }
+.paused .social a { transform: none !important }
+/* Narrow or short screens: sit centered in normal flow below the dock so they never overlap it. */
+@media (max-width: 1023px), (max-height: 760px) {
+  main { min-height: 0 }
+  .social {
+    position: static; justify-content: center; gap: 10px;
+    padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    margin-top: -8px;
+  }
+}
+@media (max-width: 679px) {
+  .social a { width: 42px; height: 42px }
+  .social { gap: 8px }
+}
