@@ -8,6 +8,19 @@ The camera follows the pointer slightly from a fixed spot on the terrace. The pl
 
 The scene pauses while the tab is hidden. Slow devices lower render resolution to keep the sky and water moving.
 
+## Docker
+
+Run these commands from the project root to serve Petrichor at <http://localhost:8080>.
+
+```sh
+docker build -t petrichor-frontpage .
+docker run -d --name petrichor-frontpage -p 8080:8080 \
+  -v "$PWD/public/apps.json:/usr/share/nginx/html/apps.json:ro" \
+  petrichor-frontpage
+```
+
+The image includes the default app list. The optional read-only mount lets you edit `public/apps.json` on the host and refresh the page without rebuilding. If your editor replaces the file on save, restart the container to pick up the new file.
+
 ## Apps
 
 Edit `public/apps.json` and refresh. The array order sets the dock order. Add, edit or remove entries here for everyone. The launcher ignores older browser overrides.
