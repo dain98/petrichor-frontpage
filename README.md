@@ -10,7 +10,7 @@ The scene pauses while the tab is hidden. Slow devices lower render resolution t
 
 ## Beach sounds
 
-The speaker button plays a quiet stereo loop of waves and distant gulls. Sound starts off. The mix in `src/shore.mp3` is already attenuated and plays at its recorded level.
+The speaker button plays a quiet stereo loop of waves and distant gulls. Sound starts off. Hover over the speaker, tap it or tab to it to reveal the volume slider. Dragging to zero mutes the waves. Click the speaker to restore the previous level. At 100% the loop plays at its original quiet level.
 
 Mixed from three [CC0](https://creativecommons.org/publicdomain/zero/1.0/) field recordings on Freesound. [Sandy-Ogilvie](https://freesound.org/people/Sandy-Ogilvie/sounds/818828/) recorded the lapping water, [y3w_tree](https://freesound.org/people/y3w_tree/sounds/392223/) recorded the breakers and [nikitralala](https://freesound.org/people/nikitralala/sounds/317676/) recorded the gulls.
 

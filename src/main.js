@@ -30,25 +30,61 @@ document.onfullscreenchange = () => full.ariaPressed = String(!!document.fullscr
 
 const sound = $('#sound')
 const ocean = $('#ocean')
+const volume = $('#volume')
+const soundControl = $('.sound-control')
+document.addEventListener('pointerdown', event => {
+  soundControl.classList.toggle('touched', event.pointerType === 'touch' && soundControl.contains(event.target))
+})
+
 const soundError = 'Ocean sounds could not play. Tap the speaker to retry.'
+let gain
+function updateSound() {
+  sound.ariaPressed = String(!ocean.paused)
+  volume.value = ocean.paused ? 0 : Math.round((gain?.gain.value ?? ocean.volume) * 100)
+  const level = volume.value + '%'
+  volume.parentElement.style.setProperty('--level', level)
+  $('#level').textContent = level
+}
 function soundUnavailable() {
   ocean.pause()
-  sound.ariaPressed = 'false'
+  updateSound()
   $('#notice').textContent = soundError
 }
 ocean.onerror = soundUnavailable
 ocean.onplaying = () => {
   if ($('#notice').textContent === soundError) $('#notice').textContent = ''
 }
-ocean.onplay = ocean.onpause = () => {
-  sound.ariaPressed = String(!ocean.paused)
-}
-sound.onclick = () => {
-  if (!ocean.paused) return ocean.pause()
+ocean.onplay = ocean.onpause = updateSound
+function setVolume(level) {
+  if (level === 0) return ocean.pause()
+  if (!gain) ocean.volume = level
+  // Some mobile browsers leave media volume fixed at 1. Scale the signal there.
+  if (!gain && level < 1 && ocean.volume === 1) {
+    try {
+      const context = new AudioContext()
+      const node = context.createGain()
+      context.createMediaElementSource(ocean).connect(node).connect(context.destination)
+      gain = node
+    } catch {
+      return soundUnavailable()
+    }
+  }
+  if (gain) {
+    gain.gain.value = level
+    if (gain.context.state !== 'running') gain.context.resume().catch(soundUnavailable)
+  }
+  if (!ocean.paused) return updateSound()
   if (ocean.error) ocean.load()
   ocean.play().catch(error => {
     if (error.name !== 'AbortError') soundUnavailable()
   })
+}
+// Only commit the level at the end of a drag so sliding to zero preserves it.
+let lastVolume = ocean.volume
+sound.onclick = () => setVolume(ocean.paused ? lastVolume : 0)
+volume.oninput = () => setVolume(volume.valueAsNumber / 100)
+volume.onchange = () => {
+  if (volume.valueAsNumber) lastVolume = volume.valueAsNumber / 100
 }
 
 const icons = { Television, Tickets, Books, Controller, MediaCMS, Folder }

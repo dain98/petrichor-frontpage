@@ -26,7 +26,7 @@ time { text-shadow: 0 1px 10px #102b4ebe; font-weight: 500 }
 #clock { font-size: clamp(27px, 2.4vw, 40px); letter-spacing: -.04em; line-height: 1 }
 #period { font-size: 15px }
 #date { display: block; font-size: 14px; margin-top: 5px }
-.tools { gap: 10px }
+.tools { position: relative; gap: 10px }
 button {
   font: inherit; color: inherit; border: none;
   background: none; cursor: pointer; font-weight: 600; display: grid;
@@ -40,6 +40,53 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 }
 .tools button:hover, .tools button:not(#motion)[aria-pressed=true] { background: #193850aa; transform: translateY(-2px) }
 [aria-pressed=false] .on, [aria-pressed=true] .off { display: none }
+.sound-control { position: relative }
+.volume-panel {
+  position: absolute; top: calc(100% + 8px); width: 100%;
+  display: grid; place-items: center; gap: 6px; padding: 12px 0;
+  font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums;
+  border-radius: 24px; border: var(--edge); backdrop-filter: blur(18px) saturate(135%);
+  background: linear-gradient(#193850aa, #0d253edb); box-shadow: 0 8px 24px #081e3633;
+  visibility: hidden; opacity: 0; transform: translateY(-5px);
+  transition: opacity .16s, transform .16s, visibility .16s;
+}
+/* Keep the pointer over the control while crossing the gap under the speaker. */
+.volume-panel::before { content: ''; position: absolute; inset: -10px 0 100% }
+/* Keep the slider visible as Tab moves focus, but let mouse clicks leave it closed on exit. */
+.sound-control:is(:hover, .touched, :active,
+  :focus-within:not(:has(:focus:not(:focus-visible)))) .volume-panel {
+  visibility: visible; opacity: 1; transform: none;
+}
+@supports not selector(:has(*)) {
+  .sound-control:focus-within .volume-panel { visibility: visible; opacity: 1; transform: none }
+}
+.volume-panel::after {
+  content: ''; grid-area: 1 / 1; width: 6px; height: calc(100% - 14px); border-radius: 6px;
+  background: linear-gradient(var(--direction, to top), #77e4f3, #c3faff var(--level, 0%), #ffffff40 var(--level, 0%));
+}
+#volume {
+  grid-area: 1 / 1; z-index: 1; background: transparent; min-width: 0;
+  appearance: none; writing-mode: vertical-lr; direction: rtl; cursor: pointer;
+  margin: 0; width: 100%; height: clamp(90px, 15svh, 126px); border-radius: 16px;
+}
+#volume:focus-visible { outline: 2px solid #bdf6ff; outline-offset: -3px }
+#volume::-webkit-slider-thumb {
+  appearance: none; width: 14px; height: 14px;
+  border-radius: 50%; background: white; box-shadow: 0 1px 6px #071b47a6, 0 0 10px #91efffa8;
+}
+#volume::-moz-range-thumb {
+  width: 14px; height: 14px; border: 0;
+  border-radius: 50%; background: white; box-shadow: 0 1px 6px #071b47a6, 0 0 10px #91efffa8;
+}
+@media (max-width: 679px), (max-height: 540px) {
+  .sound-control { position: static }
+  .volume-panel {
+    right: 0; width: min(158px, 46vw - 32px); padding: 0 9px;
+    grid-template-columns: 1fr 34px; gap: 5px;
+  }
+  .volume-panel::after { --direction: to right; height: 6px; width: calc(100% - 14px) }
+  #volume { writing-mode: horizontal-tb; direction: ltr; height: 40px }
+}
 main {
   min-height: 100svh; display: flex; flex-direction: column; align-items: center;
   justify-content: space-between; padding: max(87px, 10svh) 20px max(32px, 8svh);

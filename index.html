@@ -18,9 +18,15 @@
       <button id="motion" aria-label="Animations" aria-pressed="false">
         <svg viewBox="0 0 24 24"><path class="on" d="M8 5v14M16 5v14" stroke-width="3"/><path class="off" d="M7 4.5v15L19 12Z"/></svg>
       </button>
-      <button id="sound" aria-label="Ocean sounds" title="Ocean sounds" aria-pressed="false">
-        <svg viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
-      </button>
+      <div class="sound-control">
+        <button id="sound" aria-label="Ocean sounds" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+        </button>
+        <div class="volume-panel">
+          <input id="volume" type="range" min="0" max="100" value="0" aria-label="Ocean volume">
+          <span id="level" aria-hidden="true">0%</span>
+        </div>
+      </div>
       <button id="fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false">
         <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></svg>
       </button>
